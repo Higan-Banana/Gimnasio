@@ -1,0 +1,52 @@
+/**
+ * Clase: Rutina
+ * Autor: Edgar Guevara
+ * Descripción: Representa una rutina de ejercicios con su lista de ejercicios y estado.
+ * Fecha de creación: 29/08/2025
+ * Última modificación: 29/08/2025
+ */
+
+import java.util.ArrayList;
+
+public class Rutina {
+    // Atributos
+    private String nombre;
+    private ArrayList<String> ejercicios;
+    private boolean activa;
+
+    // Constructor
+    public Rutina(String nombre, boolean activa) {
+        this.nombre = nombre;
+        this.activa = activa;
+        this.ejercicios = new ArrayList<>();
+    }
+
+    // Métodos Get y Set
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public ArrayList<String> getEjercicios() {
+        return ejercicios;
+    }
+
+    public void agregarEjercicio(String ejercicio) {
+        ejercicios.add(ejercicio);
+    }
+
+    public void eliminarEjercicio(String ejercicio) {
+        ejercicios.remove(ejercicio);
+    }
+
+    public boolean isActiva() {
+        return activa;
+    }
+
+    public void setActiva(boolean activa) {
+        this.activa = activa;
+    }
+}

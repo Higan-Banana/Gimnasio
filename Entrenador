@@ -1,0 +1,60 @@
+/**
+ * Clase: Entrenador
+ * Autor: Edgar Guevara
+ * Descripción: Representa a un entrenador del gimnasio, incluyendo su información personal
+ * y la lista de alumnos asignados.
+ * Fecha de creación: 29/08/2025
+ * Última modificación: 29/08/2025
+ */
+
+import java.util.ArrayList;
+
+public class Entrenador {
+    // Atributos
+    private String nombre;
+    private int id;
+    private String especialidad;
+    private ArrayList<Miembro> alumnos;
+
+    // Constructor
+    public Entrenador(String nombre, int id, String especialidad) {
+        this.nombre = nombre;
+        this.id = id;
+        this.especialidad = especialidad;
+        this.alumnos = new ArrayList<>();
+    }
+
+    // Métodos Get y Set
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getEspecialidad() {
+        return especialidad;
+    }
+
+    public void setEspecialidad(String especialidad) {
+        this.especialidad = especialidad;
+    }
+
+    public ArrayList<Miembro> getAlumnos() {
+        return alumnos;
+    }
+
+    // Métodos funcionales
+    public void agregarAlumno(Miembro alumno) {
+        alumnos.add(alumno);
+    }
+
+    public void eliminarAlumno(int idAlumno) {
+        alumnos.removeIf(m -> m.getId() == idAlumno);
+    }
+}

@@ -1,0 +1,96 @@
+/**
+ * Clase: Gimnasio
+ * Autor: Edgar Guevara
+ * Descripción: Centraliza la información del gimnasio y permite gestionar miembros,
+ * entrenadores y rutinas. También genera reportes.
+ * Fecha de creación: 29/08/2025
+ * Última modificación: 29/08/2025
+ */
+
+import java.util.ArrayList;
+
+public class Gimnasio {
+    // Atributos
+    private ArrayList<Miembro> miembros;
+    private ArrayList<Entrenador> entrenadores;
+    private ArrayList<Rutina> rutinas;
+
+    // Constructor
+    public Gimnasio() {
+        this.miembros = new ArrayList<>();
+        this.entrenadores = new ArrayList<>();
+        this.rutinas = new ArrayList<>();
+    }
+
+    // Métodos para Miembros
+    public void agregarMiembro(Miembro miembro) {
+        miembros.add(miembro);
+    }
+
+    public void eliminarMiembro(int id) {
+        miembros.removeIf(m -> m.getId() == id);
+    }
+
+    // Métodos para Entrenadores
+    public void agregarEntrenador(Entrenador entrenador) {
+        entrenadores.add(entrenador);
+    }
+
+    public void eliminarEntrenador(int id) {
+        entrenadores.removeIf(e -> e.getId() == id);
+    }
+
+    // Métodos para Rutinas
+    public void agregarRutina(Rutina rutina) {
+        rutinas.add(rutina);
+    }
+
+    public void eliminarRutina(String nombre) {
+        rutinas.removeIf(r -> r.getNombre().equalsIgnoreCase(nombre));
+    }
+
+    // Reporte: Rutina con más practicantes
+    public Rutina obtenerRutinaMasPracticada() {
+        Rutina rutinaMas = null;
+        int max = 0;
+
+        for (Rutina r : rutinas) {
+            int contador = 0;
+            for (Miembro m : miembros) {
+                if (m.getRutina() != null && m.getRutina().getNombre().equals(r.getNombre())) {
+                    contador++;
+                }
+            }
+            if (contador > max) {
+                max = contador;
+                rutinaMas = r;
+            }
+        }
+        return rutinaMas;
+    }
+
+    // Reporte: Cantidad de rutinas activas
+    public int obtenerRutinasActivas() {
+        int contador = 0;
+        for (Rutina r : rutinas) {
+            if (r.isActiva()) {
+                contador++;
+            }
+        }
+        return contador;
+    }
+
+    // Reporte: Entrenador con más alumnos
+    public Entrenador entrenadorConMasAlumnos() {
+        Entrenador mejor = null;
+        int max = 0;
+
+        for (Entrenador e : entrenadores) {
+            if (e.getAlumnos().size() > max) {
+                max = e.getAlumnos().size();
+                mejor = e;
+            }
+        }
+        return mejor;
+    }
+}

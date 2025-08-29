@@ -1,0 +1,52 @@
+/**
+ * Clase: Miembro
+ * Autor: Edgar Guevara
+ * Descripción: Representa a un miembro del gimnasio con su información básica y la rutina asignada.
+ * Fecha de creación: 29/08/2025
+ * Última modificación: 29/08/2025
+ */
+
+public class Miembro {
+    // Atributos
+    private String nombre;
+    private int id;
+    private String tipoMembresia;
+    private Rutina rutinaAsignada;
+
+    // Constructor
+    public Miembro(String nombre, int id, String tipoMembresia) {
+        this.nombre = nombre;
+        this.id = id;
+        this.tipoMembresia = tipoMembresia;
+        this.rutinaAsignada = null; // Inicialmente sin rutina asignada
+    }
+
+    // Métodos Get y Set
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getTipoMembresia() {
+        return tipoMembresia;
+    }
+
+    public void setTipoMembresia(String tipoMembresia) {
+        this.tipoMembresia = tipoMembresia;
+    }
+
+    public Rutina getRutina() {
+        return rutinaAsignada;
+    }
+
+    public void setRutina(Rutina rutina) {
+        this.rutinaAsignada = rutina;
+    }
+}
